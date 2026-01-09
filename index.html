@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>瑋美工作室 WeiMei Studio | 數位教材專賣店</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+
+        :root {
+            --primary: #2c3e50; /* 深藍 */
+            --accent: #f1c40f;  /* 金黃 */
+            --text: #333;
+            --bg: #f4f6f9;
+            --white: #ffffff;
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Noto Sans TC', sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.6; }
+
+        /* --- 導航欄 --- */
+        nav {
+            background: rgba(255, 255, 255, 0.98);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); padding: 12px 0;
+            backdrop-filter: blur(5px);
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        
+        /* Logo */
+        .logo-area { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--primary); }
+        
+        /* Logo Image Style */
+        .logo-img { width: 45px; height: auto; display: block; }
+
+        .brand-text { display: flex; flex-direction: column; }
+        .brand-name { font-size: 1.1rem; font-weight: 900; line-height: 1; }
+        .brand-sub { font-size: 0.7rem; font-weight: 500; color: #7f8c8d; letter-spacing: 1px; }
+
+        .nav-links { display: flex; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--primary); font-weight: 500; margin-left: 25px; transition: 0.3s; font-size: 0.95rem; }
+        .nav-links a:hover { color: #e67e22; }
+        .btn-shop-nav { background: var(--primary); color: white !important; padding: 8px 20px; border-radius: 50px; }
+        .btn-shop-nav:hover { background: #34495e; box-shadow: 0 4px 10px rgba(44, 62, 80, 0.3); }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding-top: 140px; padding-bottom: 80px; text-align: center;
+            background: white; border-bottom: 1px solid #eee;
+            position: relative; overflow: hidden;
+        }
+        /* 背景裝飾圓圈 */
+        .hero::before {
+            content: ''; position: absolute; top: -50px; right: -50px; width: 300px; height: 300px;
+            background: rgba(241, 196, 15, 0.05); border-radius: 50%; z-index: 0;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: 50px; left: -100px; width: 200px; height: 200px;
+            background: rgba(44, 62, 80, 0.03); border-radius: 50%; z-index: 0;
+        }
+
+        .hero-content { position: relative; z-index: 1; }
+        .hero h1 { font-size: 3rem; font-weight: 900; color: var(--primary); margin-bottom: 20px; letter-spacing: -1px; }
+        .highlight { color: #e67e22; position: relative; display: inline-block; }
+        .highlight::after { content: ''; position: absolute; bottom: 8px; left: 0; width: 100%; height: 12px; background: rgba(241, 196, 15, 0.3); z-index: -1; border-radius: 4px; }
+        .hero p { font-size: 1.2rem; color: #666; max-width: 650px; margin: 0 auto 40px; line-height: 1.8; }
+        
+        .hero-btn { 
+            display: inline-block; padding: 15px 40px; background: var(--accent); color: var(--primary); 
+            font-weight: 900; border-radius: 50px; text-decoration: none; font-size: 1.1rem;
+            box-shadow: 0 10px 20px rgba(241, 196, 15, 0.3); transition: transform 0.2s;
+        }
+        .hero-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(241, 196, 15, 0.4); }
+
+        /* --- 產品過濾器 (Filter) --- */
+        .store-header { text-align: center; margin: 60px 0 40px; }
+        .filters { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; }
+        .filter-btn {
+            border: 1px solid #ddd; background: white; padding: 10px 25px; border-radius: 30px;
+            cursor: pointer; font-weight: bold; color: #666; transition: 0.2s; font-size: 1rem;
+        }
+        .filter-btn:hover, .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* --- 產品網格 (Product Grid) --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            padding-bottom: 80px;
+        }
+
+        /* 產品卡片 */
+        .product-card {
+            background: white; border-radius: 20px; overflow: hidden;
+            box-shadow: var(--card-shadow); transition: transform 0.3s, box-shadow 0.3s;
+            display: flex; flex-direction: column; position: relative;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+
+        /* 標籤 Badge */
+        .badge {
+            position: absolute; top: 15px; left: 15px;
+            background: rgba(0,0,0,0.8); color: white;
+            padding: 5px 12px; border-radius: 8px; font-size: 0.75rem; font-weight: bold;
+            z-index: 10; letter-spacing: 0.5px;
+        }
+        .badge.hot { background: #e74c3c; }
+        .badge.new { background: #2ecc71; }
+        .badge.tool { background: #3498db; }
+
+        /* 產品圖片區 */
+        .card-img {
+            height: 220px; background: #eee; position: relative; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 4rem;
+        }
+        /* 用 CSS 漸層模擬圖片，你可以換成 <img src="..."> */
+        .img-game { background: linear-gradient(135deg, #2c3e50, #3498db); }
+        .img-tool { background: linear-gradient(135deg, #FFEFBA, #FFFFFF); color: #333; }
+        .img-coming { background: #e0e0e0; color: #999; }
+
+        .card-body { padding: 25px; flex: 1; display: flex; flex-direction: column; }
+        .category { font-size: 0.8rem; color: #999; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-weight: 700; }
+        .card-title { font-size: 1.4rem; font-weight: 700; color: var(--primary); margin-bottom: 10px; line-height: 1.3; }
+        .card-desc { font-size: 0.95rem; color: #666; margin-bottom: 20px; flex: 1; line-height: 1.6; }
+        
+        .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f0f0f0; padding-top: 20px; }
+        .price { font-size: 1.5rem; font-weight: 900; color: var(--primary); }
+        .price small { font-size: 0.9rem; font-weight: normal; color: #999; text-decoration: line-through; margin-left: 5px; }
+        
+        .btn-buy {
+            background: var(--accent); color: var(--primary); border: none;
+            padding: 10px 20px; border-radius: 10px; font-weight: bold; cursor: pointer;
+            text-decoration: none; transition: 0.2s; font-size: 0.95rem;
+        }
+        .btn-buy:hover { background: #f39c12; transform: scale(1.05); }
+        .btn-disabled { background: #eee; color: #aaa; cursor: not-allowed; }
+        .btn-disabled:hover { transform: none; background: #eee; }
+
+        /* --- Footer --- */
+        footer { background: #1a252f; color: #bdc3c7; padding: 60px 0; text-align: center; margin-top: auto; }
+        .footer-logo-img { width: 50px; height: auto; margin-bottom: 15px; display: inline-block; }
+        .footer-text { max-width: 500px; margin: 0 auto 30px; font-size: 0.95rem; line-height: 1.6; opacity: 0.8; }
+        .social-links { margin-bottom: 30px; }
+        .social-links a { color: white; font-size: 1.5rem; margin: 0 15px; text-decoration: none; opacity: 0.6; transition: 0.3s; }
+        .social-links a:hover { opacity: 1; color: var(--accent); }
+        
+        /* --- Modal --- */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background: white; padding: 40px; border-radius: 20px; width: 90%; max-width: 450px; text-align: center; position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3); animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: #ccc; transition: 0.2s; }
+        .close-btn:hover { color: #333; }
+        
+        .modal-actions { display: grid; gap: 12px; margin-top: 25px; }
+        .action-btn {
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+            padding: 15px; border: 1px solid #eee; border-radius: 12px; text-decoration: none;
+            color: #333; font-weight: bold; transition: 0.2s; font-size: 1rem;
+        }
+        .action-btn:hover { background: #f9f9f9; border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .shopee-color { color: #ee4d2d; font-size: 1.2rem; }
+        .line-color { color: #00b900; font-size: 1.2rem; }
+
+        /* RWD */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; } /* 手機版暫時隱藏選單 */
+            .logo-img { width: 35px; }
+            .hero { padding-top: 100px; padding-bottom: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo-area">
+                <img class="logo-img" alt="WeiMei Studio Logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANIAAACSCAYAAAAwwZQuAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJZaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj48ZXhpZjpEYXRlVGltZU9yaWdpbmFsPjIwMjYtMDEtMDhUMTY6MDc6NDc8L2V4aWY6RGF0ZVRpbWVPcmlnaW5hbD48L3JkZjpEZXNjcmlwdGlvbj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyI+PHhtcDpDcmVhdGVEYXRlPjIwMjYtMDEtMDhUMTY6MDc6NDc8L3htcDpDcmVhdGVEYXRlPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz78OZuSAAAAIXRFWHRDcmVhdGlvbiBUaW1lADIwMjY6MDE6MDggMTY6MDc6NDcwaoeqAAAXEElEQVR4Xu2deWwc133Hv3PtffNaLg/xEqlItmVLjm5LlhTZluMjRtogDVokTdCgTdugaJGgQNAgQIAWRWsUaIs2TZvCrtMkjoukdlvHTmzLdmLZkeRbtiXrpERSPMRjyd3l7uzOTv+waJNPu9yZ2Te7b5bvA/APfd9qwV3Od96b3/v9fk/QdV0Hh8OpCpEUOByOebiROBwKcCNxOBTgRuJwKMCNxOFQgBuJw6EANxKHQwFuJA6HAtxIHA4FuJE4HApwI3E4FBDM5Nqp+TzePHkac/MLMPHfqCEIAiLhIAZ6uxENh8jhmqFreRSmzqKYmQNQJIcpI0BQPJCbeiH6olhIpXHy1Fmk0pma/w0EALIsI97ajI8N9pHDdNGL0GZHoCXHoOsaOUodQRAheMNQ2oYAQSKHK2LYSD979lf4jx8/jsmrM5ianq35HxEAPB43YpEwFEVGR7wVe3feivvv2o+A30e+1Bb0oobsW/+N3PmjKC7OQc/MQi/a+0cWZBdUzYOLpyYxOpzECPx4GW24nBWxkEqTL7edeGsztGIR0XAIX/+jL2L7lhvJl1RFYfIMsqefQX78PUBTUczMQs9nyZfZgADRH4MYbIV3091w9e2GIBo3lCEjPfnsL/HtB7+DVDpDDtWdO27fhW997SsIBvzkEGV0LDz7INTzR203z3LUxQLOvXQJ85MfmWZC9+B/hATOIrjitbUmHArgx//6IBLxVnLIErmzLyJ97BEUFybJoZoiyB54Nt0N/47Pk0NlMfSM9PCjjzNpIgD4+fNH8dCPHidl6uTefx7qhVdqaiIAGD81tcJEANAmZPEpjCKBxRV6rUnOp/DdRx4jZUvkzh9F+uXv1d1EAKAXssiefgaFq+fIobIYMtLs3DwpMcXR46+jUCiQMlXU0Teha3lStpXFZA6zIwukDABoRg73YhR+1NbYJOeHR5DPV/fda7OXkTn2yLVnTjbQs/NQh4+TclkMGUkUBFJiilR6EafPXSRlquhq7WdkNZNHLqWS8of0Io27MUrKNcXtckOo4vrQCzlkXn0UWnKMHKo72sIUKZXFkJHC4fquxStxZWISc8nSd256WL9YrJJLqxWDOjciiQGkSLlmdHXEIYqGLqOS5M48j9y5X5IyEwhY/btfjqFvINHWQkpMkVPzzC8/rVDIVV62uVDE7Ziog80BURSxvq8bVickLXkF2Xd+RsqOxJCRujvaSYk5pmZmScnxaGplIwFAH9LYi9o/pIuigO6OdstLu8W3n0Bh+gIpOxJDRhro64bP6yFlppi6OkNKjieXMRbcEKFjJ6bRhBw5ZCuiIKKnK0HKhlCHj0M98zwpOxZDRuruaIcsy6TMFBNT06TkeIqa8ayJCFQcwjgp24ogCmhpjpFyRfTsPBbfehzFOgRw7MKQkfp7uuBS2DZSOlPfPRXaLCZzUBfNhZVvQhL9NQw8+LweKBZusNlTv0B+7G1SdjSGjOT3eeF2uUiZKVLpjO17SbVEy2tQ0+VD36UQoeMAJkjZNjYN9ZNSRbTkGBbf/CkpOx5DRhIEAT6fl5SZIpdTMXKl9g/cdpHPFpDPmr8x9CGFPTC+/1ENzTHzy7rFN36CYtburYraY8hIuLa8Y5nxqWmMXqnd3dhujEbsSAQA+/RJRGFuNjOLJEnYsL7HVMROvfwacmdfIOWGwLCRmmMRUmKKueQ8VNVYlMsJmH0+Wk5QKOBOmwMPkiia2hYp5lJYfP0x6AV7DV4vDBtp09BAzcoVrHJ+eISUHEtBtW4kALgZs9gA+zapBVFAn4lVSu70s8hfeZeUGwbDRopFw5YiNLUkm2ucu52aqc5IAHCHbt+spMgf1IQZoZiaRPrYI6TcUBg20uZNQ1AYD4GfPPU+KTkWM3tI5UgIi7jNpsBDJBysmAe4RPr4D4EaZ87XGsNG8nk98DKe3aAoCik5kmxKRSFX/YwEAAcwgYBA572W09/TZSjQkB99C7kGymAoh2EjCYIAWTJeelsPJianUTR4l2SZQraAglr9jAQAXmg4rF8h5aoxUhWr5xeRPv59QKfzWVjGsJEA4OM330BKHBsoqBoWk/T6FGzFDAZBb+9GkiR0JeKkfB2LJ/8PhYnTpNyQmDKS/X0RqiO5kMLJ986QsuMoWNiIrcSdoDcruRQFQwM9pLwCbX4cmeP/ScoNiykj9fd0we1mN1WoUChgLmlfyLdW5LPWNmNXowOL2IWrpGwJQfigm9BqZE78YE0s6ZYwZaS2liaEGJ6VJqamMdIA2Q1q1p4I1wFMIIzq31uW5VU3Y9XLryN39kVSbmhMGWlooIf5yJj9Jef2o+XtuZMHUMB+CtW04WCAlD5Ez2eRfum7QAMEfcxgykjBgB8BP9vJqyNj1meknKois5gt+ZPPF1AsFE39WIVW6LsUOzCNoSozHtatUsy3+M6TTDYysRtDDSKX89kvfw3vnD5Lysywe9st+M7ffJOUy5JKZ/DEU0fwkyefQTqzCFmWS96x70m9hf688c3Npa+1a3Mcsa4QBLHUu16Ppmp4/8Xh63rZ0WRM9+AfhUEUS37Synz2gcP4xp98mZRRnB/H7KNfqXnvP7vwDB1E4PavknJJTM1IuLa8YxkzjSyLRR3f+Mu/x4P//DBOn72IkbEJXLw0igslfuZmFpBdyBn+yaVU5FIqzh29jLF3jRswm1KRt5j5bZSEkMVuXLVoI6CzvY2UAACZ1x5tGBOZxbSRKkVr6k0up6JYNDbJPverX+OFl09AzVf/AF4OXdcx+vYkFueN9VPQ1CKySWOvrYZDGEfcQqdWn9dTsqRGHX0L2dNHSHnNYNpIiXirodSQepFZzGJ8svIMUCho+Ot/+B40zf47qK7ruPKesdBzPps3nMNWDS4UsRdTkE30bsPSZiwRsSvmUkgf/TfA5Hs1EhaM1GKp4UWtWMzlcOFS5e6jr739bk0bplw9P4uCgf2hvIFedrS4BbMYNBl4UBQZXYmVS7vcqWegzQyv0NYapo000NMND8P9G6auHTtTiSeeOlKTO/8Suq4jOV45NG+2T0O1HMAk3IJx8wb9vhWdVbXkaMOXSBjBtJGikRD8jIfAJyZXX0bl8wW8+PKrpGw7U+crnyul5Y1f1DToRAZb9FnD3VI7lgca9CIyr/8EKNoXrncKpo0EAF4P2+UUMxXShE6eOou5+cqzA23mJ9IV038KNm3GrsZhXEFCNxbtXNf50fNR/so7yL3/3IrxtYolIyXibPcCH68wI/30yWcqzgx2oOs6FibK953Ti7qtm7HlcKGI3bgKl4FjPJfKJ/RsEqmj/76m8ulWw5KRers7SIkpVmtfrObzOPKrY6RcM65enINeJjyfTanU6pDMsgWzWF+h1CLg92FdZwKAjuzp56BNnydfsmaxZKSWJnajdqjQu+GdU+fqsqxbYn4iXbZMIr9YWPU8JLvZr0/Aj9K/G671aejpTkCbvoj08R+Qw2saS0bqaG9FW0sTKTNDNpvDbJnnpCeeru+mYVErlk3/0fJazYMNy+kUFnETyp+aJ8sSOlubkHn1R4BWP8OziCUjdSXiTAccsqpaci8pp6p49sVXSLnmTF9Kllze5VL2ZVgY5ZP6GHpR2ujhUBCYOYvcxfotjVnFkpHa21rgZ7iFcTK5gInJ6zdb3z19ruxMVUuSV1Il2xFX28uOBrKg4wDG4S5xNu1QWwTpVx7iAYYSWDISrh0NzypqPo9UeuVdVdd1HHmJjTtpUStiocTyzmg+nt0MIHVdc0kROm52z6AwxW7mfz2xbKTQKsVdLHDmwqUV/84XCnj+JeOnVNvNzOX563rXlVru1QMBwAF9csXBZXEhi425xu2UWi2WjXTDhgFSYop0emVm8/DlsZLPTfUiOZ66bnO2noEGkjYhi+2YgSwU4YWGez0z8Cp8SVcOy0Zivan+8uJDlpZ1S2h5DfPLNmf1ol6XrIbV2I6rGNQX0I8UBoR5+GLsPhfXG8tGam1pYro2SZI++mj5QgE/f/7oinEWmBtb+LAkPTWdsXyUi124UcTnMIwHcBmyALi8bLesrieWjZRoa0EkFCRlZkilMlhIffBAf/HSGE6fvUi+pO4kr6Q+LJsoFvSq+jzYhQwdfmgQZdFwufxaxLKROtrbmG6qn9c0XJ2ZQ6Gg4cWXT5DDTPDh8k4Hchm1ZEicFTxBdktnWMCykXBtP4lVstkczpwfhiSJeI6x56PlJMdT0HWdmYhdOVw+ttuw1ZuqjBQJs7u0W0ilkUpncH54BG+/y+5xL8krC8hnC1DT9c9qWA1vmN1MFhaoykgfZAKzy5vvnGYyyLCcQk7D3NgC5sbLl1fUG0mRIClVXSoNT1XfDush8PHJqzj+xklSZo7p4TnkFthNApUUEX4e+l6VqozUFIsiGgmRMjMcPf4Gjr/OvpHmJ9JMbcaSiLIIT4AHG1ajKiO1NceY3kvi0IGHvitTlZG6OxPwMHzMC4cObi+P2FWiKiOJosBnpDWA28+NVImqjAQAsUiYlDgNhifEQ9+VqNpIRg7l5TgXQRCgeNg+hJsFqjYS641QONXh8ivwBN2kzCGo2kixaBheD/+iGxVREuEJ8YBSJao2UktTFD2M97njWEeSRYjLSlI4pan6G+ruaEfQz+4BzZzqUHgNkiGqNpIsS2iK8chdo8JD38ao2khwwCl+HOt4Qvz51whUjNQci5ISpwFQPDI8AW4kI1AxEsvtiznWEWWRz0gGoWKkSDgEWeYPpY2GrEj8GckgVIzU2hzDYN86UuY4HMlF5fJYE1D5pjrb2xBv4wGHelGEgDHQL7yT3fauMqRIJwSXj5QdCRUjKYqMUIDvJdWLOSh4DitPGqeB18bnI9Efg3vwAKQw2+0KjELFSOAh8LoyDTfeRQgnQDd6KrvtS1b1DH0CrsQNEFyNcQOmZiQeAq8fAj5o5fUC2pAGneWYy6fAG7ZnRlLaNsB70/0Qw+0QRGqXYF2h9imam7iR6oUEHbogYApu/BJ0eg2KsgjFY0/EznvzAxAUL1Bkt0+FWegZKRZhuvNqo7N0SPsLaMEohcCDpEjwRegX9HnW74PStRUQJYi+xrn5UjOS3+fFYF8PKXNqjA4BT6GdlE0j29DHTvRG4Nv1exAke2a6ekLt24q3NqMzQT9yxDHPGQRxAtUVXEou+oEG7033QXCzfUCdVagZKeD3MX2u7FrjWbQhC+tmoL2sUzpugvem+yEIjdnWi5qRAPAZiSFm4cIRWO+nISnWTXgdkgL/tt8BxMZ9hqZqJN5RiC1eQCtGLAQeFI8Mb5heeblncD+k5n5Sbii4kRqcn6KTlCoiKRIkmc6MJPpj8O/8EgSRzvuxClUjNccikKTG/sJi3WFEEuweZ0MyCh+OmQw8KB4ZgWY6OXC+Wz8HQaH7vMUiVI3k9XrQ28CNUCRFQnyoCfEhZ6VDPYc45mA85EzrCBclvhGewQOk3JDQ+cau0dwURd8680sJpxBo8sIX8cAXdcMfNf/sUS/moOCIiaRWGlnfgiTDv/OLQIMv6ZagaqRIKMj0MS/V0tIXhaRIUDwKwgln7Yf8Gk04B2O/M41iPvfQIcitA6TcsFA1Eq6ddt6INLdFEWz9KFM51hV2XL+3n6Mdiwb2lqptwSX6m+Hf8QUAjblnVArqV0JTg2aBr9/UveJAYm/YjUiHc4IOADAMH16tEHgQJbHqhif+XV9aEwGG5VA3UiTkrIvLCF6PBx29Kzc3RUlES6/zbhpPI45xlL/I3QFXVTOSEt8Id+8OUm54qBspGglBbJAakyW2b7kRocj1zxeBZh98Dgo6AEAeIh5DFzJllniyS7RcGSvHuhE6/BeA0Fh/fyNQ/8QBvw8dDXbUy10HdsPlvv4BXHZLiDpseYdre0tPoR2pEkWAikexdMylFOtG6J5vN0wPBrNQN1I0HMTQQOOUU2wc6sfHb7mRlD8k2hVyZCLmMTThv9CFUwhhGh+lA5kNfUvhdrgH9iJ0+JsQvWyfcm8ngq4vlYTR42//6SE8/OjjpOxI/vT3P4/f/a1PYf7pv4J68RVyGMVCEeePjWL64hw5VDMuwI9/gbVQswgdXcggiAJkFPHpTx/C4bv3kC8rgQBBdkMMtkKOdQNC6aViJeaf/BbUy6+TMhN4hg4icPtXSbkk1GckXOtz1wi4FAV7d24l5RWIsojmdc69ExchYBh+nEQYbyAK16a9cA/sM/CzF66e7ZCbei2bqJGwxUiN0sJ4365bDXVHCrb44KVcv1MPJElCNNy4G+p2YouRwsHrI1xO5OBt2w0VK0ouCU3dzs98X9/bjeaYc2fXemKLkULBANxuevUs9WDjYD92bN1MymWJdjr/Th4OBdDRbjwnj/MRthgpHArg5hs2kLKjuHP/LjSZuDt7Q27EHD4rRcIh+LzOX6LWA1uM1NrS5OgMB1mWcGjfLlJeFUEU0NLnvEyH5bTw3oSWscVIiiw7elP24G070NxkfDZaItTmhydoLSuABWJRZ8+o9cQWIwFAa4tzQ+AH9myD12N+iSNKIpp7zRuQFXq6Grco025sM1K81ZnlFB8b7MPubVtI2TBOfk4yEqHklMY2Izk1BH5o306EQ9Z/d0/Q5UgzbVjf2zAb6fXANiP5vB7HZYFLkoT779xPyqYQBGcGHaLhECJh5waI6o1tV3okHML2LeWTPVnkjtt3IkQh2hiOB1YUATqBSDjIj+apAtuM5PW6EXTYKX77d2+Dh8JGsiAKaO131jIp4eAoKwvYZqRoOISujjgpM8vQQA/27fo4KVvGadG7gG9t1hHRwjYjAUBbs3OSVw/t20VlNlrCHXA5qqdDf28XKXFMYKuRnLJckGUZn7nvDurBkbYB59xIaN5E1iJ0rxyCasLIteTAnm0IBuj/ruH2ABSPuYrTetDf04XmJmc907GGrUbyeNwQLdT/15o79++GTKlp/HIEUUDrAPsXaFtLEwJ8M7YqbDVSKBDADRsGSZkpujri2LPdeiZDJVocEL2LhENob9DGnrXCViN5PW60t1WuMK0n9991AF6PfYmmbr+C0LIOrSwy2LeOlDgmsdVI0UiI6SxwRZbxm/feYXsXoLYNbN9MeEZD9dhqJADo6qj+hG272LN9CyI1aPofTQSZDTqIotgwPTbqie1G2rp5I7Nl5/fdtR+izbMRalD0V80n6FvXiXWdCVLmmMR2I3Ul4njg8EFSrju93R24bcfqrbZWoGukYorW9U22zUqZEh1TjXJw7466ZqDoWp6UmEFwGY9k2m4kWZbwhc/ej26Glnh+nxff/LM/gNtlPLFUbq0u+uj2K+jcbE9jkTMGzz0i2b3tFnzmvjtIuabITX2kxAaiDLl1iFTLYruRAKCjvQ1/9+2vM1GB6fd58a2vfQVbN28kh1bFs+ETUBLVZbO39seo1ypdgB8nYT6vb+etm/Hnf/wltNY5jcuz4SCkCHunPLq6t8I9sJeUy2JLy+JyDI+M4fuP/S9+8cLLmJ6tbYvfYMCPnu4O/PZv3IO7D95GDhtCm72E9CsPQ710ghwyjF7UcfmNccyMzCOXUslhU7yPIJ5GHKMwlnAqCAK6O9txcM92fO7Tn2QmyKBefg2ZEz9EYfJ9cqguuPp2Ibj3DyG4jc/0NTUSAORyKs5fGsHZC5cwMjZBDlNH13VIoohNGwawYX1v1TU3ejaJ/JX3UEiOAYUcOWyYqckZTE3OYnoqiXy+QA6viiZIyHmjmPcnkFeMmUjTNPT1dGHDQC+T5/xqC5MoTJyCNjdKDtUMQfFAjnZDjn/M9KkaNTcSh9OI1OQZicNpdLiROBwKcCNxOBTgRuJwKMCNxOFQgBuJw6EANxKHQwFuJA6HAtxIHA4FuJE4HApwI3E4FOBG4nAowI3E4VCAG4nDocD/A6kT0oHKYMaWAAAAAElFTkSuQmCC">
+                <div class="brand-text">
+                    <span class="brand-name">瑋美工作室</span>
+                    <span class="brand-sub">WeiMei Studio</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="#">首頁</a>
+                <a href="#store">數位教材</a>
+                <a href="#about">關於我們</a>
+                <a href="https://shopee.tw/" target="_blank" class="btn-shop-nav">蝦皮賣場</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>讓課堂瞬間沸騰的 <br><span class="highlight">數位互動教材庫</span></h1>
+            <p>專為老師打造。免安裝、零廣告。無論是刺激的 HTML 互動遊戲，還是實用的教學計分板，這裡都有讓學生專注力提升的神器。</p>
+            <a href="#store" class="hero-btn">👇 瀏覽所有商品</a>
+        </div>
+    </section>
+
+    <section id="store" class="container">
+        
+        <div class="store-header">
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterProducts('all')">全部商品</button>
+                <button class="filter-btn" onclick="filterProducts('game')">互動遊戲</button>
+                <button class="filter-btn" onclick="filterProducts('tool')">教學工具</button>
+            </div>
+        </div>
+
+        <div class="product-grid">
+
+            <div class="product-card" data-category="game">
+                <div class="badge hot">🔥 熱銷 TOP 1</div>
+                <div class="card-img img-game">
+                    🎲
+                </div>
+                <div class="card-body">
+                    <div class="category">HTML 互動遊戲</div>
+                    <h3 class="card-title">無限階梯：大師控制版</h3>
+                    <p class="card-desc">免安裝、零廣告。內建 3D 骰子與 15 種隨機陷阱 (黑洞、火箭、香蕉皮)。老師擁有絕對控場權，讓學生搶著回答問題的複習神器。</p>
+                    <div class="card-footer">
+                        <div class="price">NT$99 <small>$199</small></div>
+                        <button class="btn-buy" onclick="openBuyModal('無限階梯', 'https://shopee.tw/product/your_link_1')">購買下載</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="game">
+                <div class="badge new">NEW</div>
+                <div class="card-img img-game" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb);">
+                    🎴
+                </div>
+                <div class="card-body">
+                    <div class="category">HTML 互動遊戲</div>
+                    <h3 class="card-title">魔法翻牌：記憶對對碰</h3>
+                    <p class="card-desc">可自訂圖片與單字的記憶遊戲。支援計時模式與分組對抗，適合英文單字、數學公式配對複習。</p>
+                    <div class="card-footer">
+                        <div class="price">NT$99</div>
+                        <button class="btn-buy" onclick="openBuyModal('魔法翻牌', 'https://shopee.tw/product/your_link_2')">購買下載</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="tool">
+                <div class="badge tool">實用工具</div>
+                <div class="card-img img-tool">
+                    📊
+                </div>
+                <div class="card-body">
+                    <div class="category">教學輔助工具</div>
+                    <h3 class="card-title">萬用課堂計分板 HTML</h3>
+                    <p class="card-desc">支援 6 組計分，內建音效與煙火特效。簡單好用，丟掉粉筆，改用數位計分，讓學生更有榮譽感。</p>
+                    <div class="card-footer">
+                        <div class="price">NT$49</div>
+                        <button class="btn-buy" onclick="openBuyModal('萬用計分板', 'https://shopee.tw/product/your_link_3')">購買下載</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="all">
+                <div class="card-img img-coming">
+                    🚀
+                </div>
+                <div class="card-body">
+                    <div class="category">Coming Soon</div>
+                    <h3 class="card-title" style="color:#999">更多教具開發中...</h3>
+                    <p class="card-desc">我們會持續開發更多好用的 HTML 教具。歡迎追蹤我們的賣場，獲取最新消息。</p>
+                    <div class="card-footer">
+                        <div class="price" style="color:#999">---</div>
+                        <button class="btn-buy btn-disabled">敬請期待</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="about">
+        <div class="container">
+            <img class="footer-logo-img" alt="WeiMei Studio Logo" 
+                 style="background: white; border-radius: 8px; padding: 5px;"
+                 src="data:image/png;base64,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">
+            
+            <div style="font-size: 1.5rem; font-weight: 900; color: white; margin-bottom: 10px;">WEIMEI STUDIO</div>
+            <p class="footer-text">由 Captain Gemini 創立，專注於 Game-Based Learning 數位教材開發。<br>我們相信，好的教具能讓每一堂課都充滿笑聲與動力。</p>
+            
+            <div class="social-links">
+                <a href="#" title="Facebook">FB</a>
+                <a href="#" title="Instagram">IG</a>
+                <a href="#" title="Shopee">Shop</a>
+            </div>
+
+            <p style="font-size: 0.8rem; opacity: 0.5;">© 2026 瑋美工作室 WeiMei Studio. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 style="margin-bottom: 5px; font-size: 1.1rem; color: #999;">準備購買</h3>
+            <h2 id="modal-product-name" style="color:var(--primary); margin-bottom: 10px; font-size: 1.5rem;">商品名稱</h2>
+            <p style="color:#666; font-size:0.95rem; margin-bottom: 25px;">請選擇您習慣的平台進行結帳：</p>
+            
+            <div class="modal-actions">
+                <a href="#" id="shopee-link" target="_blank" class="action-btn">
+                    <span class="shopee-color">👜</span> 前往蝦皮賣場 (Shopee)
+                </a>
+                <a href="https://line.me/" target="_blank" class="action-btn">
+                    <span class="line-color">💬</span> 私訊 Line 購買 (轉帳)
+                </a>
+            </div>
+            <p style="font-size: 0.8rem; color:#aaa; margin-top: 20px;">付款後將透過 Email 或 Line 傳送檔案下載連結。</p>
+        </div>
+    </div>
+
+    <script>
+        // 產品過濾功能
+        function filterProducts(cat) {
+            const cards = document.querySelectorAll('.product-card');
+            const btns = document.querySelectorAll('.filter-btn');
+            
+            btns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (cat === 'all' || card.dataset.category === cat) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 開啟購買彈窗
+        function openBuyModal(productName, shopeeLink) {
+            document.getElementById('productModal').style.display = 'flex';
+            document.getElementById('modal-product-name').innerText = productName;
+            document.getElementById('shopee-link').href = shopeeLink;
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        // 點擊背景關閉
+        window.onclick = function(e) {
+            if (e.target == document.getElementById('productModal')) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
